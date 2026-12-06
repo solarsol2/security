@@ -108,13 +108,39 @@ h1, h2, h3, h4 { line-height: var(--lh-head); letter-spacing: var(--ls-head); fo
 .header__menu { display: none; }
 
 /* 히어로 */
-.hero { padding: 40px 0 0; }
-.hero__inner { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
-.hero__eyebrow { font-size: 14px; font-weight: 600; color: var(--sky-ink); margin-bottom: 18px; }
-.hero__title { font-size: 46px; font-weight: 700; margin-bottom: 20px; }
-.hero__desc { font-size: 17px; color: var(--fg-2); margin-bottom: 36px; max-width: 420px; }
+.hero { padding: 56px 0 0; }
+.hero__inner { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.hero__title { font-size: 56px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.16; color: var(--navy); margin-bottom: 22px; }
+.hero__desc { font-size: 17px; color: var(--fg-2); margin-bottom: 36px; max-width: 400px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero__media { aspect-ratio: 7 / 6; border-radius: var(--radius-lg); overflow: hidden; }
+.hero__media { position: relative; margin: 0 0 28px; }
+.hero__media img { width: 100%; aspect-ratio: 7 / 6; object-fit: cover; object-position: 62% 50%; border-radius: var(--radius-lg); }
+
+/* 검수 택: 상품에 다는 종이 택 모양 */
+.tag {
+  position: absolute; left: -28px; bottom: -28px;
+  display: grid; gap: 6px; width: max-content; padding: 18px 22px 18px 44px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 3px 14px 14px 3px;
+  box-shadow: 0 14px 30px -18px rgba(22, 50, 94, .45);
+  transform: rotate(-2.5deg); transform-origin: left center;
+}
+.tag__hole {
+  position: absolute; left: 16px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+  border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.tag__hole::before {
+  content: ''; position: absolute; right: 100%; top: 50%; width: 40px; height: 1.5px; margin-right: -1px;
+  background: var(--line-strong); transform: rotate(-14deg); transform-origin: right center;
+}
+.tag__brand { font-size: 12px; font-weight: 700; color: var(--sky-ink); }
+.tag__title { font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--fg); }
+.tag__list { display: flex; gap: 6px; margin-top: 4px; }
+.tag__item {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px 0 7px;
+  border-radius: 13px; background: var(--navy-soft); color: var(--navy); font-size: 12px; font-weight: 600;
+}
+.icon--xs { width: 14px; height: 14px; stroke-width: 2.2; }
 
 /* 서비스 띠 */
 .promise { margin-top: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -139,6 +165,7 @@ h1, h2, h3, h4 { line-height: var(--lh-head); letter-spacing: var(--ls-head); fo
 .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .cat { display: block; }
 .cat__media { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 14px; }
+.cat__media img { width: 100%; height: 100%; object-fit: cover; }
 .cat__name { display: flex; align-items: baseline; gap: 6px; font-size: 16px; font-weight: 600; }
 .cat__count { font-size: 13px; font-weight: 500; color: var(--fg-3); }
 .cat__desc { font-size: 13px; color: var(--fg-3); }
@@ -252,7 +279,8 @@ h1, h2, h3, h4 { line-height: var(--lh-head); letter-spacing: var(--ls-head); fo
 @media (max-width: 1100px) {
   .gnb { gap: 22px; }
   .header__inner { gap: 32px; }
-  .hero__title { font-size: 40px; }
+  .hero__title { font-size: 46px; }
+  .tag { left: -16px; }
   .cats { grid-template-columns: repeat(3, 1fr); }
   .grid { grid-template-columns: repeat(3, 1fr); }
   .setband { grid-template-columns: 1fr; }
@@ -264,7 +292,9 @@ h1, h2, h3, h4 { line-height: var(--lh-head); letter-spacing: var(--ls-head); fo
   .header__inner { justify-content: space-between; }
   .header__menu { display: inline-flex; }
   .hero__inner { grid-template-columns: 1fr; gap: 32px; }
-  .hero__media { aspect-ratio: 16 / 10; order: -1; }
+  .hero__media { order: -1; margin-bottom: 44px; }
+  .hero__media img { aspect-ratio: 16 / 10; }
+  .tag { left: 20px; bottom: -32px; }
   .promise__list { grid-template-columns: 1fr 1fr; }
   .promise__item:nth-child(3) { border-left: 0; }
   .promise__item:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -281,7 +311,14 @@ h1, h2, h3, h4 { line-height: var(--lh-head); letter-spacing: var(--ls-head); fo
   .header__logo img { width: 88px; height: 28px; }
   .header__btn--login { display: none; }
   .hero { padding-top: 16px; }
-  .hero__title { font-size: 30px; }
+  .hero__title { font-size: 40px; margin-bottom: 16px; }
+  .hero__media { margin-bottom: 52px; }
+  .hero__media img { aspect-ratio: 4 / 3.3; object-position: 70% 50%; }
+  .tag { left: 12px; bottom: -34px; padding: 14px 16px 14px 36px; gap: 4px; }
+  .tag__brand { font-size: 11px; }
+  .tag__item { height: 24px; font-size: 11.5px; padding: 0 8px 0 6px; }
+  .tag__hole { left: 12px; width: 10px; height: 10px; margin-top: -5px; }
+  .tag__title { font-size: 14px; }
   .hero__desc { font-size: 15px; margin-bottom: 28px; }
   .hero__actions .btn { flex: 1; padding: 0 12px; }
   .promise { margin-top: 40px; }
