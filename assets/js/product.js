@@ -51,7 +51,7 @@ document.addEventListener('kcop:ready', function () {
             (p.listPrice ? '<del class="price__was">' + KCOP.won(p.listPrice) + '</del>' : '') + '</p>' +
           '<dl class="pdp__meta">' +
             '<div><dt>도착 예정</dt><dd><strong>' + KCOP.arrivalRange() + '</strong><small>오늘 결제 기준 · 해외구매대행</small></dd></div>' +
-            '<div><dt>배송비</dt><dd>3,000원 <small>30,000원 이상 구매 시 무료</small></dd></div>' +
+            '<div><dt>배송비</dt><dd>3,000원 <small>30,000원 이상 구매 시 쿠폰 증정</small></dd></div>' +
             '<div><dt>통관</dt><dd>목록통관 · 개인통관고유부호 필요</dd></div>' +
           '</dl>' +
           (p.notice ? '<p class="pdp__notice">' + I('info') + '<span>' + esc(p.notice) + '</span></p>' : '') +
@@ -104,7 +104,7 @@ document.addEventListener('kcop:ready', function () {
         '<div class="pdp-section__body"><table class="info-table"><tbody>' +
           '<tr><th scope="row">배송 방법</th><td>항공 특송 → 국내 택배 (CJ대한통운)</td></tr>' +
           '<tr><th scope="row">배송 기간</th><td>결제일 기준 평균 7–12일. 현지 연휴·통관 검사 시 지연될 수 있습니다.</td></tr>' +
-          '<tr><th scope="row">배송비</th><td>3,000원 · 30,000원 이상 구매 시 무료 (국제 배송비 포함)</td></tr>' +
+          '<tr><th scope="row">배송비</th><td>3,000원 (국제 배송비 포함) · 30,000원 이상 구매 시 쿠폰 증정</td></tr>' +
           '<tr><th scope="row">통관</th><td>개인 사용 목적 목록통관. 주문자와 수령인의 개인통관고유부호·이름이 같아야 합니다.</td></tr>' +
           '<tr><th scope="row">관·부가세</th><td>미화 150달러 이하 면세. 같은 날 입항한 물품은 합산 과세될 수 있습니다.</td></tr>' +
         '</tbody></table></div>' +

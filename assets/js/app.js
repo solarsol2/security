@@ -19,6 +19,7 @@
     chevronDown: '<path d="m6 9 6 6 6-6"/>',
     chevronRight: '<path d="m9 18 6-6-6-6"/>',
     info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4M12 8h.01"/>',
+    ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
     truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
     shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
     package: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',
@@ -144,7 +145,7 @@
   }
 
   /* ---------- Cart ---------- */
-  var FREE_SHIP = 30000;
+  var COUPON_MIN = 30000; // 이 금액 이상 구매 시 쿠폰 증정
   var SHIP_FEE = 3000;
 
   var cart = KCOP.cart = {
@@ -185,11 +186,11 @@
     },
     shipping: function () {
       var sub = this.subtotal();
-      return sub === 0 || sub >= FREE_SHIP ? 0 : SHIP_FEE;
+      return sub === 0 ? 0 : SHIP_FEE;
     },
     total: function () { return this.subtotal() + this.shipping(); }
   };
-  KCOP.FREE_SHIP = FREE_SHIP;
+  KCOP.COUPON_MIN = COUPON_MIN;
 
   /* ---------- Toast ---------- */
   var toastTimer;
@@ -367,11 +368,11 @@
     }
 
     var sub = cart.subtotal();
-    var left = KCOP.FREE_SHIP - sub;
-    var pct = Math.min(100, Math.round(sub / KCOP.FREE_SHIP * 100));
+    var left = KCOP.COUPON_MIN - sub;
+    var pct = Math.min(100, Math.round(sub / KCOP.COUPON_MIN * 100));
     ship.innerHTML = '<p>' + (left > 0
-      ? KCOP.icon('truck') + '<span><strong>' + KCOP.won(left) + '</strong> 더 담으면 무료배송</span>'
-      : KCOP.icon('check') + '<span><strong>무료배송</strong> 조건을 채웠습니다</span>') + '</p>' +
+      ? KCOP.icon('ticket') + '<span><strong>' + KCOP.won(left) + '</strong> 더 담으면 쿠폰 증정</span>'
+      : KCOP.icon('check') + '<span><strong>쿠폰 증정</strong> 조건을 채웠습니다</span>') + '</p>' +
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
 
     list.innerHTML = '<ul class="cart-list">' + cart.items.map(function (i) {
