@@ -1,62 +1,53 @@
-/* 메인: 카테고리 수, 상황별 큐레이션 탭, 전체 상품 탭 */
-(function () {
-  var D = window.KCOP_DATA, K = window.KCOP;
+/* 메인: 카테고리 탭 + 상품 그리드 */
+document.addEventListener('kcop:ready', function () {
+  'use strict';
+  var DATA = window.KCOP_DATA;
+  var tabs = document.querySelector('[data-tabs]');
+  var grid = document.querySelector('[data-product-grid]');
 
-  // 카테고리별 상품 수
-  document.querySelectorAll('[data-cat-count]').forEach(function (el) {
-    var id = el.getAttribute('data-cat-count');
-    el.textContent = D.products.filter(function (p) { return p.categories.indexOf(id) > -1; }).length;
+  function countOf(cat) {
+    return cat === 'all' ? DATA.products.length
+      : DATA.products.filter(function (p) { return p.categories.indexOf(cat) > -1; }).length;
+  }
+
+  tabs.innerHTML = DATA.categories.map(function (c) {
+    return '<button type="button" role="tab" class="tabs__tab" data-tab="' + c.id + '" aria-selected="false">' +
+      c.label + '<span class="tabs__count">' + countOf(c.id) + '</span></button>';
+  }).join('');
+
+  function select(cat) {
+    if (!DATA.categories.some(function (c) { return c.id === cat; })) cat = 'all';
+    tabs.querySelectorAll('[data-tab]').forEach(function (t) {
+      var on = t.dataset.tab === cat;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on);
+    });
+    document.querySelectorAll('[data-cat-link]').forEach(function (a) {
+      a.classList.toggle('is-current', a.dataset.catLink === cat && a.classList.contains('gnb__link'));
+    });
+    var list = DATA.products.filter(function (p) { return cat === 'all' || p.categories.indexOf(cat) > -1; });
+    grid.classList.remove('is-swapping');
+    void grid.offsetWidth;
+    grid.classList.add('is-swapping');
+    grid.innerHTML = list.map(KCOP.productCard).join('');
+  }
+
+  tabs.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab]');
+    if (!t) return;
+    select(t.dataset.tab);
+    history.replaceState(null, '', '?cat=' + t.dataset.tab + '#products');
   });
 
-  // 탭 공통: 버튼 클릭 → onSelect(id)
-  function tabs(root, onSelect) {
-    root.addEventListener('click', function (e) {
-      var btn = e.target.closest('.tabs__btn');
-      if (!btn) return;
-      root.querySelectorAll('.tabs__btn').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
-      onSelect(btn.getAttribute('data-id'));
-    });
-  }
+  // 같은 페이지 안의 카테고리 링크는 새로고침 없이 필터링
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-cat-link]');
+    if (!a) return;
+    e.preventDefault();
+    select(a.dataset.catLink);
+    history.replaceState(null, '', '?cat=' + a.dataset.catLink + '#products');
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  });
 
-  // 상황별 큐레이션
-  var curTabs = document.getElementById('curation-tabs');
-  var curTitle = document.getElementById('curation-title');
-  var curText = document.getElementById('curation-text');
-  var curGrid = document.getElementById('curation-grid');
-  curTabs.innerHTML = D.curations.map(function (c, i) {
-    return '<button class="tabs__btn" type="button" role="tab" data-id="' + c.id + '" aria-selected="' + (i === 0) + '">' + K.escape(c.label) + '</button>';
-  }).join('');
-  function showCuration(id) {
-    var c = D.curations.filter(function (x) { return x.id === id; })[0];
-    curTitle.textContent = c.title;
-    curText.textContent = c.text;
-    curGrid.innerHTML = c.items.map(function (pid) { return K.card(K.find(pid)); }).join('');
-  }
-  tabs(curTabs, showCuration);
-  showCuration(D.curations[0].id);
-
-  // 세트 목록
-  var setList = document.getElementById('set-list');
-  setList.innerHTML = D.products.filter(function (p) { return p.parts; }).map(function (p) {
-    var names = p.parts.map(function (id) { return K.find(id).name.replace(/ \d개입$/, ''); });
-    var off = Math.round((1 - p.price / p.listPrice) * 100);
-    return '<li><a class="setitem" href="product.html?id=' + p.id + '">' +
-      '<div><p class="setitem__name">' + K.escape(p.name) + '</p><p class="setitem__parts">' + K.escape(names.join(' · ')) + '</p></div>' +
-      '<p class="setitem__price"><span class="setitem__off">' + off + '%</span><strong>' + K.won(p.price) + '</strong></p>' +
-    '</a></li>';
-  }).join('');
-
-  // 전체 상품
-  var allTabs = document.getElementById('all-tabs');
-  var allGrid = document.getElementById('all-grid');
-  allTabs.innerHTML = [{ id: 'all', label: '전체' }].concat(D.categories).map(function (c, i) {
-    return '<button class="tabs__btn" type="button" role="tab" data-id="' + c.id + '" aria-selected="' + (i === 0) + '">' + K.escape(c.label) + '</button>';
-  }).join('');
-  function showAll(id) {
-    var list = D.products.filter(function (p) { return id === 'all' || p.categories.indexOf(id) > -1; });
-    if (id === 'all') list = ['p01', 'p12', 'p14', 'p05', 'p17', 'p02', 'p06', 'p11'].map(K.find);
-    allGrid.innerHTML = list.map(K.card).join('');
-  }
-  tabs(allTabs, showAll);
-  showAll('all');
-})();
+  select(new URLSearchParams(location.search).get('cat') || 'all');
+});
